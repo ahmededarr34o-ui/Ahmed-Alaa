@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed ❤️ Alaa</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+margin:0;
+padding:0;
+font-family:'Cairo',sans-serif;
+color:white;
+overflow-x:hidden;
+
+background:
+radial-gradient(circle at top,#1a1a40,#000000 70%);
+
+min-height:100vh;
+}
+
+background:linear-gradient(180deg,#050505,#111,#000);
+color:white;
+overflow-x:hidden;
+
+}
+
+.hero{
+
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+
+}
+
+.hero h1{
+
+font-size:55px;
+color:#ff4d6d;
+text-shadow:0 0 20px red;
+
+}
+
+.hero h2{
+
+margin-top:20px;
+font-size:25px;
+
+}
+
+.hero p{
+
+margin-top:20px;
+font-size:18px;
+color:#ddd;
+line-height:2;
+
+}
+
+button{
+
+margin-top:35px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:40px;
+background:#ff1744;
+color:white;
+cursor:pointer;
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:scale(1.1);
+
+}
+
+.stars{
+
+position:fixed;
+width:100%;
+height:100%;
+left:0;
+top:0;
+animation:move 90s linear infinite;
+opacity:.4;
+z-index:-1;
+
+}
+
+@keyframes move{
+
+from{
+
+background-position:0 0;
+
+}
+
+to{
+
+background-position:0 2000px;
+
+}
+
+}
+
+#message{
+
+display:none;
+padding:35px;
+line-height:2.2;
+font-size:20px;
+max-width:900px;
+margin:auto;
+
+}
+
+.title{
+
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+color:#ff4d6d;
+
+}
+.stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+0%{
+opacity:.2;
+transform:scale(1);
+}
+100%{
+opacity:1;
+transform:scale(2);
+}
+}
+</style>
+
+</head>
+
+<body>
+<div class="stars" id="stars"></div>
+<div class="stars"></div>
+
+<section class="hero">
+
+<h1>Ahmed ❤️ Alaa</h1>
+
+<h2>11 / 12 / 2023</h2>
+
+<p>
+
+كل حكاية ليها بداية...
+وأجمل بداية في حياتي كانت انتي ❤️
+
+</p>
+
+<button onclick="showMessage()">
+
+اضغط هنا
+
+</button>
+
+</section>
+
+<section id="message">
+
+<h1 class="title">
+
+إلى لولتي ❤️
+
+</h1>
+<p>
+
+انا مش مصدق أن اليوم دا جه بدري اوي كدا انا كنت عاوز اكمل معاكي ل اخر العمر من غير اي لحظه فراق بس هي دي سنة الحياه اتمنى انك مبسوطه مني اتمنى انك راضيه عني اتمنى انك اسعد انسانه ف الدنيا اتمنى اني اسعدك دايما و دايما هتمناكي و دايما هتمنالك الخير هتفضلي ف قلبي طول العمر هتفضلي لولتي حبيبتي و عمر م حبي ليكي يقل ابدا ولو حاجه بسيطه عمري م حبي ليكي يقل و عمري م احب غيرك عشان انتي كل حاجه عندي انتي كل حياتي انتي اللي علمتني معنى الحياه انتي اللي سندتيني انتي اللي وقفتي جمبي انتي اللي كنتي مصبراني على الدنيا و على أذى الناس ليا انتي بس اللي كنتي واقفه جمبي انا مش هكتب كلام كتير عشان أنا لما كنت بكتب كلام كتير كان بيبقى كلام حلو بس انا مش بعرف اقول مع السلامه مش بعرف أودع حد هودع اغلى الناس ازاي ياريت تكوني مبسوطه بيا و مبسوطه بالفتره اللي عشناها مع بعض و هتفضلي ف قلبي والله و ان شاء الله تبقي ليا و تبقي حلالي و مع السلامه اشوفك تاني ان شاء الله ❤️❤️
+
+</p>
+
+<br><br>
+
+<h2 style="text-align:center;color:#ff4d6d;">
+من يوم 11/12/2023 ❤️
+</h2>
+
+<h1 id="counter" style="text-align:center;font-size:30px;"></h1>
+
+</section>
+
+<script>
+
+function showMessage(){
+
+document.getElementById("message").style.display="block";
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+}
+
+function updateCounter(){
+
+const start=new Date("2023-12-11");
+
+const now=new Date();
+
+const diff=now-start;
+
+const days=Math.floor(diff/(1000*60*60*24));
+
+document.getElementById("counter").innerHTML=
+
+days+" يوم حب ❤️";
+
+}
+
+updateCounter();
+const stars=document.getElementById("stars");
+
+for(let i=0;i<250;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"%";
+
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDuration=(Math.random()*3+1)+"s";
+
+stars.appendChild(star);
+
+}
+</script>
+
+</body>
+</html>
