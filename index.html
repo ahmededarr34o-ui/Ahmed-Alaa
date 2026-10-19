@@ -3,330 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahmed ❤️ Alaa</title>
-
+<meta name="theme-color" content="#170b20">
+<title>عيد ميلاد آلاء ❤️</title>
 <style>
-
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap');
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Cairo',sans-serif;
-}
-
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+:root{--pink:#ff8eb5;--rose:#ff477e;--gold:#ffdca1;--night:#170b20}
 body{
-margin:0;
-padding:0;
-font-family:'Cairo',sans-serif;
-color:white;
-overflow-x:hidden;
-
-background:
-radial-gradient(circle at top,#1a1a40,#000000 70%);
-
-min-height:100vh;
+  min-height:100vh;color:#fff;overflow-x:hidden;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,#542343 0%,#28122f 38%,#100914 82%);
 }
-
-background:linear-gradient(180deg,#050505,#111,#000);
-color:white;
-overflow-x:hidden;
-
-}
-
-.hero{
-
-height:100vh;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-text-align:center;
-padding:20px;
-
-}
-
-.hero h1{
-
-font-size:55px;
-color:#ff4d6d;
-text-shadow:0 0 20px red;
-
-}
-
-.hero h2{
-
-margin-top:20px;
-font-size:25px;
-
-}
-
-.hero p{
-
-margin-top:20px;
-font-size:18px;
-color:#ddd;
-line-height:2;
-
-}
-
-button{
-
-margin-top:35px;
-padding:15px 35px;
-font-size:20px;
-border:none;
-border-radius:40px;
-background:#ff1744;
-color:white;
-cursor:pointer;
-transition:.4s;
-
-}
-
-button:hover{
-
-transform:scale(1.1);
-
-}
-
-.stars{
-
-position:fixed;
-width:100%;
-height:100%;
-left:0;
-top:0;
-animation:move 90s linear infinite;
-opacity:.4;
-z-index:-1;
-
-}
-
-@keyframes move{
-
-from{
-
-background-position:0 0;
-
-}
-
-to{
-
-background-position:0 2000px;
-
-}
-
-}
-
-#message{
-
-display:none;
-padding:35px;
-line-height:2.2;
-font-size:20px;
-max-width:900px;
-margin:auto;
-
-}
-
-.title{
-
-text-align:center;
-font-size:40px;
-margin-bottom:40px;
-color:#ff4d6d;
-
-}
-.stars{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-overflow:hidden;
-z-index:-1;
-}
-
-.star{
-position:absolute;
-width:2px;
-height:2px;
-background:white;
-border-radius:50%;
-animation:twinkle 2s infinite alternate;
-}
-
-@keyframes twinkle{
-0%{
-opacity:.2;
-transform:scale(1);
-}
-100%{
-opacity:1;
-transform:scale(2);
-}
-}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;
+  background:radial-gradient(circle at 12% 22%,#ffb4d522 0 2px,transparent 3px),
+  radial-gradient(circle at 82% 32%,#ffdca133 0 2px,transparent 3px),
+  radial-gradient(circle at 35% 75%,#ff8eb522 0 2px,transparent 3px);
+  background-size:130px 150px,170px 190px,210px 180px}
+main{position:relative;z-index:1}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 20px;position:relative}
+.candle-row{display:flex;gap:22px;align-items:flex-end;margin-bottom:22px}
+.candle{width:12px;height:48px;border-radius:5px 5px 2px 2px;position:relative;
+  background:linear-gradient(90deg,#d89a72,#fff0c4,#c77e60);box-shadow:0 0 18px #ffb86a55}
+.candle:before{content:"";position:absolute;left:2px;top:-17px;width:8px;height:17px;border-radius:80% 20% 70% 30%;
+  background:linear-gradient(#fff9b5,#ffb13d 65%,#ff6b32);transform:rotate(3deg);box-shadow:0 0 18px #ffb13d;animation:flicker .8s infinite alternate}
+@keyframes flicker{from{transform:rotate(-5deg) scale(.9)}to{transform:rotate(5deg) scale(1.08)}}
+.eyebrow{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:12px}
+h1{font-size:clamp(34px,9vw,62px);line-height:1.4;color:#ffd4e4;text-shadow:0 0 24px #ff477e66}
+h1 span{color:var(--rose)}
+.hero h2{font-size:clamp(18px,4.5vw,26px);font-weight:600;color:#ffe4ee;margin-top:10px}
+.date{display:inline-block;margin-top:18px;padding:7px 18px;border:1px solid #ffb7d477;border-radius:30px;color:var(--gold);background:#ffffff0a}
+.intro{max-width:600px;margin:18px auto 0;line-height:2;color:#f7dce8;font-size:16px}
+button{border:0;cursor:pointer;color:white;background:linear-gradient(135deg,#ff719e,#d72f72);padding:13px 28px;border-radius:40px;font-size:17px;font-weight:700;box-shadow:0 8px 26px #ff477e33;transition:transform .25s,box-shadow .25s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 32px #ff477e66}
+#openMessage{margin-top:26px}
+.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.heart{position:absolute;bottom:-50px;opacity:0;animation:floatUp linear infinite;color:#ff80aa;text-shadow:0 0 14px #ff477e55}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:.65}85%{opacity:.6}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+#message{display:none;max-width:850px;margin:0 auto 40px;padding:28px 22px;line-height:2.25;font-size:17px;color:#fff0f6;white-space:normal}
+.message-card{padding:28px 22px;border:1px solid #ffb7d444;border-radius:26px;background:linear-gradient(145deg,#ffffff10,#ff7ca10a);box-shadow:0 15px 55px #0003}
+.title{font-size:clamp(26px,6vw,38px);color:#ffabc9;margin-bottom:22px}
+.message-text{text-align:right;line-height:2.25;white-space:pre-line}
+.counter-wrap{margin-top:28px;padding:20px;border-radius:20px;background:#ffffff0a;border:1px solid #ffdca133}
+#counter{font-size:clamp(22px,5vw,32px);color:var(--gold);margin-top:5px}
+footer{position:relative;z-index:1;padding:0 15px 25px;color:#cda9bc;font-size:13px}
+@media(max-width:480px){#message{padding:18px 12px}.message-card{padding:22px 16px}.message-text{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
-
 </head>
-
 <body>
-<div class="stars" id="stars"></div>
-<div class="stars"></div>
-
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main>
 <section class="hero">
-
-<h1>Ahmed ❤️ Alaa</h1>
-
-<h2>11 / 12 / 2023</h2>
-
-<p>
-
-كل حكاية ليها بداية...
-وأجمل بداية في حياتي كانت انتي ❤️
-
-</p>
-
-<button onclick="showMessage()">
-
-اضغط هنا
-
-</button>
-
+  <div class="candle-row" aria-hidden="true"><div class="candle"></div><div class="candle"></div><div class="candle"></div></div>
+  <div class="eyebrow">A LITTLE BIRTHDAY MAGIC ✨</div>
+  <h1>Happy Birthday <span>آلاء</span> ❤️</h1>
+  <h2>كل سنة وإنتِ أجمل حكاية</h2>
+  <div class="date">🎂 كل سنة و انت طيبة ي لولتي 🎂</div>
+  <p class="intro">سنين عمرك ف خير ي جميل 💗</p>
+  <button id="openMessage" onclick="showMessage()">💌 افتحي رسالتك يا لولتي</button>
 </section>
 
 <section id="message">
-
-<h1 class="title">
-
-إلى لولتي ❤️
-
-</h1>
-<p>
-
-انا مش مصدق أن اليوم دا جه بدري اوي كدا انا كنت عاوز اكمل معاكي ل اخر العمر من غير اي لحظه فراق بس هي دي سنة الحياه اتمنى انك مبسوطه مني اتمنى انك راضيه عني اتمنى انك اسعد انسانه ف الدنيا اتمنى اني اسعدك دايما و دايما هتمناكي و دايما هتمنالك الخير هتفضلي ف قلبي طول العمر هتفضلي لولتي حبيبتي و عمر م حبي ليكي يقل ابدا ولو حاجه بسيطه عمري م حبي ليكي يقل و عمري م احب غيرك عشان انتي كل حاجه عندي انتي كل حياتي انتي اللي علمتني معنى الحياه انتي اللي سندتيني انتي اللي وقفتي جمبي انتي اللي كنتي مصبراني على الدنيا و على أذى الناس ليا انتي بس اللي كنتي واقفه جمبي انا مش هكتب كلام كتير عشان أنا لما كنت بكتب كلام كتير كان بيبقى كلام حلو بس انا مش بعرف اقول مع السلامه مش بعرف أودع حد هودع اغلى الناس ازاي ياريت تكوني مبسوطه بيا و مبسوطه بالفتره اللي عشناها مع بعض و هتفضلي ف قلبي والله و ان شاء الله تبقي ليا و تبقي حلالي و مع السلامه اشوفك تاني ان شاء الله ❤️❤️
-
-</p>
-
-<br><br>
-
-<h2 style="text-align:center;color:#ff4d6d;">
-من يوم 11/12/2023 ❤️
-</h2>
-
-<h1 id="counter" style="text-align:center;font-size:30px;"></h1>
-
+  <div class="message-card">
+    <h2 class="title">كل سنة وإنتِ طيبة يا لولتي ❤️</h2>
+    <div class="message-text">كل سنة و انتي طيبة ي لولتي و كل سنة و انتي احلى و اشطر واحدة ف الدنيا ي قمري أنت انا عارف ان انا مهما قولت و مهما عملت مش هعرف افرحك زي م كنت يفرحك زمان بس هعمل ايه بقا مينفعش مفرحكيش انا بحبك و دايما لازم اعمل اي حاجة تفرحك عشان انتي لولتي و حياتي و احلى حاجة حصلت لي ف حياتي عاوز اقولك أن الأيام من غيرك مبتمشيش و بقت كلها شبه بعضها السبت زي الحد زي الخميس كله زي بعضه معدش في يوم كويس ولا يوم فيه حاجه حلوه زي م كنتي انتي بتحلي كل ايامي و دائما بلاقيكي معايا ف كل حاجة انا مش هعرف ابدا اوفي ولا اعمل اي حاجه من اللي انتي عملتيها عشاني عشان انتي عملتيلي كتير و انا مش هنسى ابدا اي حاجة حلوه عملتيها ف حقي بس برضو البعد صعب اوي عليا والله مش قادر اتخيل اني بصحى مش يلاقي لولتي حاجه صعبه مش قادر اتخيل اني بقيت عايش كدا من غير احلى حاجه ف حياتي مش عارف حتى اشوف نفسي ف اي حته غير معاكي ايامي بقت صعبة من غيرك والله و الناس وحشه اوي و انتي الوحيدة اللي كنتي بتهوني عليا كل سنة وانتي طيبة ي احلى لول ف الدنيا يا لول قلبي انت ي عسليه ي سكر انت و عندي فضول اعرف انتي كنتي ف فرح مين ولا مين اللي اتخطب عندك بصراحه بس مش مهم بس عندي فضول برضو الصراحه المهم يعني ي لول أن انتي بخير و ايامك بتمشي يعني و مذاكرتك ماشيه و الدنيا معاكي كويسة اهم حاجه انتي والله انتي المهم كله ي عسلية ي اشطر دينتيست ف الدنيا طبيبة قلبي يجدعان ايه الحلويات دي  يووغتي هتبقي ضكتورة قد الدنيا كدا بقا عندك كام سنه 71 ولا 7 م هما الاوزعه بيبقو ف السنين دول ي اوزعتي كل سنة و انت طيب ي جميل انت يحلوياتي .</div>
+    <div class="counter-wrap">
+      <div>من يوم 11 / 12 / 2023 ❤️</div>
+      <h2 id="counter"></h2>
+    </div>
+  </div>
 </section>
+</main>
+
+<footer>اتعمل بحب مخصوص لآلاء ❤️🕯️</footer>
 
 <script>
-
 function showMessage(){
-
-document.getElementById("message").style.display="block";
-
-window.scrollTo({
-top:document.body.scrollHeight,
-behavior:"smooth"
-});
-
+  const message = document.getElementById("message");
+  message.style.display = "block";
+  document.getElementById("openMessage").textContent = "❤️ رسالتك يا لولتي ❤️";
+  message.scrollIntoView({behavior:"smooth",block:"start"});
 }
-
 function updateCounter(){
-
-const start=new Date("2023-12-11");
-
-const now=new Date();
-
-const diff=now-start;
-
-const days=Math.floor(diff/(1000*60*60*24));
-
-document.getElementById("counter").innerHTML=
-
-days+" يوم حب ❤️";
-
+  const start = new Date("2023-12-11T00:00:00");
+  const now = new Date();
+  const days = Math.floor((now - start) / 86400000);
+  document.getElementById("counter").textContent = days + " يوم حب ❤️";
 }
-
 updateCounter();
-const stars=document.getElementById("stars");
 
-for(let i=0;i<250;i++){
-
-let star=document.createElement("div");
-
-star.className="star";
-
-star.style.left=Math.random()*100+"%";
-
-star.style.top=Math.random()*100+"%";
-
-star.style.animationDuration=(Math.random()*3+1)+"s";
-
-stars.appendChild(star);
-
-}
-</script>
-<div class="music-box">
-
-<button id="musicBtn" onclick="playMusic()">
-🎵 تشغيل أغنيتنا
-</button>
-
-<audio id="song" src="song.mp3"></audio>
-
-</div>
-
-<style>
-
-.music-box{
-text-align:center;
-margin:40px;
-}
-
-#musicBtn{
-background:#ff1744;
-color:white;
-border:none;
-padding:15px 35px;
-border-radius:50px;
-font-size:20px;
-box-shadow:0 0 20px #ff1744;
-cursor:pointer;
-}
-
-#musicBtn:hover{
-transform:scale(1.08);
-}
-
-</style>
-
-<script>
-
-let song=document.getElementById("song");
-let btn=document.getElementById("musicBtn");
-
-function playMusic(){
-
-if(song.paused){
-
-song.play();
-
-btn.innerHTML="⏸️ إيقاف أغنيتنا";
-
-}
-
-else{
-
-song.pause();
-
-btn.innerHTML="🎵 تشغيل أغنيتنا";
-
-}
-
+const hearts = document.getElementById("hearts");
+const symbols = ["♥","♡","❤","💕"];
+for(let i=0;i<24;i++){
+  const heart = document.createElement("span");
+  heart.className = "heart";
+  heart.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+  heart.style.left = Math.random()*100 + "%";
+  heart.style.fontSize = (14 + Math.random()*22) + "px";
+  heart.style.animationDuration = (9 + Math.random()*13) + "s";
+  heart.style.animationDelay = (-Math.random()*18) + "s";
+  hearts.appendChild(heart);
 }
 
 </script>
 </body>
-</html>
+  </html>
