@@ -4,78 +4,187 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#170b20">
-<title>عيد ميلاد آلاء ❤️</title>
+<title>آلاء ❤️</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
-:root{--pink:#ff8eb5;--rose:#ff477e;--gold:#ffdca1;--night:#170b20}
+:root{--pink:#ff9ec2;--rose:#ff477e;--gold:#ffdca1;--ink:#fbeaf4;--muted:#e2c2d4}
+html{scroll-behavior:smooth}
 body{
-  min-height:100vh;color:#fff;overflow-x:hidden;text-align:center;
-  background:radial-gradient(ellipse at 50% 0%,#542343 0%,#28122f 38%,#100914 82%);
+  min-height:100vh;color:var(--ink);overflow-x:hidden;text-align:center;
+  background:radial-gradient(125% 95% at 50% -18%,#3d1b4b 0%,#291135 26%,#170c24 55%,#08040f 100%) fixed;
 }
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;
-  background:radial-gradient(circle at 12% 22%,#ffb4d522 0 2px,transparent 3px),
-  radial-gradient(circle at 82% 32%,#ffdca133 0 2px,transparent 3px),
-  radial-gradient(circle at 35% 75%,#ff8eb522 0 2px,transparent 3px);
-  background-size:130px 150px,170px 190px,210px 180px}
-main{position:relative;z-index:1}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 20px;position:relative}
-.candle-row{display:flex;gap:22px;align-items:flex-end;margin-bottom:22px}
-.candle{width:12px;height:48px;border-radius:5px 5px 2px 2px;position:relative;
-  background:linear-gradient(90deg,#d89a72,#fff0c4,#c77e60);box-shadow:0 0 18px #ffb86a55}
-.candle:before{content:"";position:absolute;left:2px;top:-17px;width:8px;height:17px;border-radius:80% 20% 70% 30%;
-  background:linear-gradient(#fff9b5,#ffb13d 65%,#ff6b32);transform:rotate(3deg);box-shadow:0 0 18px #ffb13d;animation:flicker .8s infinite alternate}
-@keyframes flicker{from{transform:rotate(-5deg) scale(.9)}to{transform:rotate(5deg) scale(1.08)}}
-.eyebrow{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:12px}
-h1{font-size:clamp(34px,9vw,62px);line-height:1.4;color:#ffd4e4;text-shadow:0 0 24px #ff477e66}
-h1 span{color:var(--rose)}
-.hero h2{font-size:clamp(18px,4.5vw,26px);font-weight:600;color:#ffe4ee;margin-top:10px}
-.date{display:inline-block;margin-top:18px;padding:7px 18px;border:1px solid #ffb7d477;border-radius:30px;color:var(--gold);background:#ffffff0a}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(130% 90% at 50% 45%,transparent 58%,rgba(4,2,8,.5) 100%)}
+
+/* ---------- night sky ---------- */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky .wash{position:absolute;inset:-15%;
+  background:
+    radial-gradient(38% 30% at 76% 10%,rgba(255,222,170,.13),transparent 70%),
+    radial-gradient(42% 32% at 22% 6%,rgba(255,158,194,.13),transparent 72%),
+    radial-gradient(70% 45% at 50% 104%,rgba(146,72,170,.32),transparent 70%),
+    linear-gradient(112deg,transparent 30%,rgba(255,214,232,.075) 47%,rgba(200,160,255,.07) 57%,transparent 72%)}
+.stars i{position:absolute;display:block;border-radius:50%;background:#fff;
+  box-shadow:0 0 6px rgba(255,255,255,.9),0 0 14px rgba(255,214,232,.5);
+  animation:twinkle var(--d,4s) ease-in-out infinite alternate;animation-delay:var(--ad,0s)}
+@keyframes twinkle{from{opacity:.22;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}
+.spark{position:absolute;color:#fff;line-height:1;
+  text-shadow:0 0 10px #fff,0 0 22px #ffd6ea;animation:twinkle 5.5s ease-in-out infinite alternate}
+.shooting{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;
+  box-shadow:0 0 10px #fff,0 0 20px #ffd9ea;opacity:0}
+.shooting:after{content:"";position:absolute;top:1px;right:2px;width:120px;height:1.5px;border-radius:2px;
+  background:linear-gradient(270deg,rgba(255,255,255,.9),rgba(255,214,232,0))}
+.shooting.one{top:15%;left:68%;animation:shoot 12s linear 2.5s infinite}
+.shooting.two{top:7%;left:34%;animation:shoot 17s linear 9s infinite}
+@keyframes shoot{0%,88%{opacity:0;transform:translate(0,0)}90%{opacity:1}97%{opacity:.85}100%{opacity:0;transform:translate(-240px,150px)}}
+
+/* drifting twinkling stars (they replace the old floating hearts) */
+.drift{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.dstar{position:absolute;bottom:-40px;opacity:0;line-height:1;color:#fff;
+  text-shadow:0 0 8px #fff,0 0 18px rgba(255,214,232,.75);
+  animation:driftUp linear infinite}
+@keyframes driftUp{0%{transform:translateY(0) rotate(0deg);opacity:0}12%{opacity:.85}80%{opacity:.5}100%{transform:translateY(-115vh) rotate(22deg);opacity:0}}
+
+/* ---------- moon ---------- */
+.moon-wrap{position:absolute;top:clamp(16px,5vh,58px);left:clamp(16px,6vw,86px);
+  width:clamp(78px,11.5vw,128px);aspect-ratio:1;pointer-events:none}
+.moon-halo{position:absolute;inset:-55%;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,232,190,.30),rgba(255,210,160,.09) 48%,transparent 72%)}
+.moon{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fffdf5 0%,#fff2d6 38%,#f7dcae 66%,#e3b87c 100%);
+  box-shadow:0 0 30px rgba(255,236,190,.6),0 0 70px rgba(255,214,150,.4),0 0 140px rgba(255,200,140,.22),
+    inset -12px -10px 26px rgba(186,134,84,.35)}
+.moon:after{content:"";position:absolute;inset:0;border-radius:50%;opacity:.55;filter:blur(2px);
+  background:
+    radial-gradient(circle at 66% 26%,rgba(198,150,96,.14) 0 10%,transparent 13%),
+    radial-gradient(circle at 38% 58%,rgba(198,150,96,.10) 0 7%,transparent 10%),
+    radial-gradient(circle at 58% 78%,rgba(198,150,96,.08) 0 5%,transparent 8%)}
+
+main{position:relative;z-index:2}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:clamp(78px,15vh,150px) 22px 64px;position:relative}
+.hero:after{content:"";position:absolute;left:50%;bottom:-8%;transform:translateX(-50%);
+  width:min(1100px,125vw);height:240px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(255,158,194,.15),rgba(146,72,170,.10) 45%,transparent 72%)}
+
+/* ---------- three stars for the three years ---------- */
+.year-stars{display:flex;gap:26px;align-items:center;margin-bottom:28px;position:relative}
+.year-stars:before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:320px;height:240px;border-radius:50%;filter:blur(14px);
+  background:radial-gradient(circle,rgba(255,214,150,.18),rgba(255,150,190,.07) 45%,transparent 72%)}
+.ystar{position:relative;display:block;width:34px;height:34px;
+  background:linear-gradient(155deg,#fff7dd,#ffdca1 45%,#ffb3cd);
+  clip-path:polygon(50% 0%,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0% 50%,40% 40%);
+  filter:drop-shadow(0 0 9px rgba(255,214,150,.9)) drop-shadow(0 0 24px rgba(255,158,194,.45));
+  animation:yearPulse 3.6s ease-in-out infinite alternate}
+.ystar:nth-child(2){width:50px;height:50px;animation-delay:-1.2s}
+.ystar:nth-child(3){width:30px;height:30px;animation-delay:-2.4s}
+@keyframes yearPulse{from{transform:scale(.9) rotate(-4deg);opacity:.82}to{transform:scale(1.07) rotate(6deg);opacity:1}}
+
+.eyebrow{color:var(--gold);font-size:12.5px;letter-spacing:3px;margin-bottom:14px;opacity:.85;
+  text-shadow:0 0 18px rgba(255,220,161,.35)}
+h1{font-size:clamp(34px,9vw,64px);line-height:1.35;color:#ffe7f1;
+  text-shadow:0 0 28px rgba(255,71,126,.32),0 0 70px rgba(255,158,194,.16)}
+h1 span{background:linear-gradient(115deg,#ffe9c9,#ffb3cd 48%,#ffdca1);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{font-size:clamp(18px,4.5vw,26px);font-weight:600;color:#ffe4ee;margin-top:12px}
+.date{display:inline-block;margin-top:20px;padding:8px 20px;border-radius:30px;color:var(--gold);
+  border:1px solid rgba(255,220,161,.35);background:rgba(255,255,255,.055);
+  backdrop-filter:blur(6px);font-size:15px;box-shadow:0 8px 26px rgba(6,3,12,.35)}
+.hero-days{margin-top:12px;font-size:14px;color:var(--gold);opacity:.92;
+  text-shadow:0 0 16px rgba(255,220,161,.3)}
+.hero-days .days-num{font-weight:700;font-size:17px;color:#ffeecb}
 .intro{max-width:600px;margin:18px auto 0;line-height:2;color:#f7dce8;font-size:16px}
-button{border:0;cursor:pointer;color:white;background:linear-gradient(135deg,#ff719e,#d72f72);padding:13px 28px;border-radius:40px;font-size:17px;font-weight:700;box-shadow:0 8px 26px #ff477e33;transition:transform .25s,box-shadow .25s}
-button:hover{transform:translateY(-2px);box-shadow:0 10px 32px #ff477e66}
-#openMessage{margin-top:26px}
-.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.heart{position:absolute;bottom:-50px;opacity:0;animation:floatUp linear infinite;color:#ff80aa;text-shadow:0 0 14px #ff477e55}
-@keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:.65}85%{opacity:.6}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
-#message{display:none;max-width:850px;margin:0 auto 40px;padding:28px 22px;line-height:2.25;font-size:17px;color:#fff0f6;white-space:normal}
-.message-card{padding:28px 22px;border:1px solid #ffb7d444;border-radius:26px;background:linear-gradient(145deg,#ffffff10,#ff7ca10a);box-shadow:0 15px 55px #0003}
-.title{font-size:clamp(26px,6vw,38px);color:#ffabc9;margin-bottom:22px}
-.message-text{text-align:right;line-height:2.25;white-space:pre-line}
-.counter-wrap{margin-top:28px;padding:20px;border-radius:20px;background:#ffffff0a;border:1px solid #ffdca133}
-#counter{font-size:clamp(22px,5vw,32px);color:var(--gold);margin-top:5px}
-footer{position:relative;z-index:1;padding:0 15px 25px;color:#cda9bc;font-size:13px}
-@media(max-width:480px){#message{padding:18px 12px}.message-card{padding:22px 16px}.message-text{font-size:16px}}
+
+#openMessage{border:0;cursor:pointer;color:white;background:linear-gradient(135deg,#ff719e,#d72f72);
+  padding:14px 30px;border-radius:40px;font-size:17px;font-weight:700;margin-top:28px;
+  box-shadow:0 10px 30px rgba(255,71,126,.32),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .25s,box-shadow .25s}
+#openMessage:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(255,71,126,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+
+/* ---------- song buttons (hero + end of the message) ---------- */
+.song-btn{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:10px 22px;
+  border-radius:40px;font-family:inherit;font-size:14.5px;font-weight:600;color:#ffe9d6;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,220,161,.38);
+  backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(6,3,12,.35);
+  transition:background .25s,border-color .25s,box-shadow .25s,transform .25s}
+.song-btn:hover{background:rgba(255,255,255,.11);border-color:rgba(255,220,161,.62);transform:translateY(-1px)}
+.song-btn .ico{font-size:14px;line-height:1}
+.song-btn.playing{color:#fff;border-color:rgba(255,158,194,.8);
+  box-shadow:0 0 24px rgba(255,113,158,.4),inset 0 1px 0 rgba(255,255,255,.18)}
+
+/* ---------- message ---------- */
+#message{display:none;max-width:840px;margin:0 auto 60px;padding:0 18px;
+  line-height:2.25;font-size:17px;color:#fff2f8;white-space:normal}
+.message-card{position:relative;padding:clamp(26px,5vw,46px) clamp(18px,4vw,42px);
+  border:1px solid rgba(255,220,161,.24);border-radius:30px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,126,164,.045) 55%,rgba(120,60,150,.10));
+  box-shadow:0 26px 70px rgba(3,1,8,.55),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(8px)}
+.message-card:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(60% 40% at 82% 0%,rgba(255,220,161,.13),transparent 70%),
+    radial-gradient(50% 40% at 12% 6%,rgba(255,158,194,.11),transparent 72%)}
+.title{position:relative;font-size:clamp(24px,5.5vw,36px);color:#ffc2da;margin-bottom:4px;
+  text-shadow:0 0 26px rgba(255,71,126,.28)}
+.orn{position:relative;color:var(--gold);letter-spacing:12px;font-size:12px;opacity:.75;margin-bottom:26px}
+.message-text{position:relative;text-align:right;line-height:2.3;white-space:pre-line;color:#fbe9f3}
+.counter-wrap{position:relative;margin-top:32px;padding:22px 18px;border-radius:22px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,220,161,.26)}
+.counter-wrap>div{color:var(--muted);font-size:14px}
+#counter{font-size:clamp(22px,5vw,32px);margin-top:6px;
+  background:linear-gradient(115deg,#ffdca1,#ffe9c9 50%,#ffc2da);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.song-btn.end{margin-top:26px}
+footer{position:relative;z-index:2;padding:0 15px 36px;color:#c9a6bd;font-size:12.5px;letter-spacing:.5px}
+
+@media(max-width:480px){
+  #message{padding:0 14px;margin-bottom:44px}
+  .message-card{padding:24px 16px;border-radius:24px}
+  .message-text{font-size:16px;line-height:2.15}
+  .moon-wrap{top:22px;left:14px;width:74px}
+  .year-stars{gap:22px;margin-bottom:24px}
+  .hero{padding:clamp(70px,12vh,120px) 20px 56px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="hearts" id="hearts" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"><div class="wash"></div><div class="stars" id="stars"></div><div class="shooting one"></div><div class="shooting two"></div></div>
+<div class="drift" id="drift" aria-hidden="true"></div>
 <main>
 <section class="hero">
-  <div class="candle-row" aria-hidden="true"><div class="candle"></div><div class="candle"></div><div class="candle"></div></div>
-  <div class="eyebrow">A LITTLE BIRTHDAY MAGIC ✨</div>
-  <h1>Happy Birthday <span>آلاء</span> ❤️</h1>
-  <h2>كل سنة وإنتِ أجمل حكاية</h2>
-  <div class="date">🎂 كل سنة و انت طيبة ي لولتي 🎂</div>
-  <p class="intro">سنين عمرك ف خير ي جميل 💗</p>
+  <div class="moon-wrap" aria-hidden="true"><div class="moon-halo"></div><div class="moon"></div></div>
+  <div class="year-stars" aria-hidden="true"><span class="ystar"></span><span class="ystar"></span><span class="ystar"></span></div>
+  <div class="eyebrow">THREE YEARS OF US ✨</div>
+  <h1><span>آلاء</span> ❤️</h1>
+  <h2>تلات سنين وإنتِ أجمل حكاية</h2>
+  <div class="date">❤️ 11 / 12 / 2023 ❤️</div>
+  <div class="hero-days"><span class="days-num">0</span> يوم حب ❤️</div>
+  <p class="intro">تلات سنين وإحنا مع بعض ي جميل 💗</p>
   <button id="openMessage" onclick="showMessage()">💌 افتحي رسالتك يا لولتي</button>
+  <button class="song-btn" id="songHero" type="button" aria-pressed="false"><span class="ico">🎵</span><span class="lbl">شغّلي الأغنية</span></button>
 </section>
 
 <section id="message">
   <div class="message-card">
-    <h2 class="title">كل سنة وإنتِ طيبة يا لولتي ❤️</h2>
+    <h2 class="title">تلات سنين يا لولتي ❤️</h2>
+    <div class="orn" aria-hidden="true">✦ ✧ ✦</div>
     <div class="message-text">كل سنة و انتي طيبة ي لولتي و كل سنة و انتي احلى و اشطر واحدة ف الدنيا ي قمري أنت انا عارف ان انا مهما قولت و مهما عملت مش هعرف افرحك زي م كنت يفرحك زمان بس هعمل ايه بقا مينفعش مفرحكيش انا بحبك و دايما لازم اعمل اي حاجة تفرحك عشان انتي لولتي و حياتي و احلى حاجة حصلت لي ف حياتي عاوز اقولك أن الأيام من غيرك مبتمشيش و بقت كلها شبه بعضها السبت زي الحد زي الخميس كله زي بعضه معدش في يوم كويس ولا يوم فيه حاجه حلوه زي م كنتي انتي بتحلي كل ايامي و دائما بلاقيكي معايا ف كل حاجة انا مش هعرف ابدا اوفي ولا اعمل اي حاجه من اللي انتي عملتيها عشاني عشان انتي عملتيلي كتير و انا مش هنسى ابدا اي حاجة حلوه عملتيها ف حقي بس برضو البعد صعب اوي عليا والله مش قادر اتخيل اني بصحى مش يلاقي لولتي حاجه صعبه مش قادر اتخيل اني بقيت عايش كدا من غير احلى حاجه ف حياتي مش عارف حتى اشوف نفسي ف اي حته غير معاكي ايامي بقت صعبة من غيرك والله و الناس وحشه اوي و انتي الوحيدة اللي كنتي بتهوني عليا كل سنة وانتي طيبة ي احلى لول ف الدنيا يا لول قلبي انت ي عسليه ي سكر انت و عندي فضول اعرف انتي كنتي ف فرح مين ولا مين اللي اتخطب عندك بصراحه بس مش مهم بس عندي فضول برضو الصراحه المهم يعني ي لول أن انتي بخير و ايامك بتمشي يعني و مذاكرتك ماشيه و الدنيا معاكي كويسة اهم حاجه انتي والله انتي المهم كله ي عسلية ي اشطر دينتيست ف الدنيا طبيبة قلبي يجدعان ايه الحلويات دي  يووغتي هتبقي ضكتورة قد الدنيا كدا بقا عندك كام سنه 71 ولا 7 م هما الاوزعه بيبقو ف السنين دول ي اوزعتي كل سنة و انت طيب ي جميل انت يحلوياتي .</div>
     <div class="counter-wrap">
       <div>من يوم 11 / 12 / 2023 ❤️</div>
       <h2 id="counter"></h2>
     </div>
+    <button class="song-btn end" id="songEnd" type="button" aria-pressed="false">
+      <span class="ico">🎵</span><span class="lbl">شغّلي الأغنية</span></button>
   </div>
 </section>
 </main>
 
-<footer>اتعمل بحب مخصوص لآلاء ❤️🕯️</footer>
+<footer>اتعمل بحب مخصوص لآلاء ❤️⭐</footer>
 
+<audio id="song" src="song.mp3" loop preload="metadata"></audio>
 <script>
 function showMessage(){
   const message = document.getElementById("message");
@@ -83,27 +192,105 @@ function showMessage(){
   document.getElementById("openMessage").textContent = "❤️ رسالتك يا لولتي ❤️";
   message.scrollIntoView({behavior:"smooth",block:"start"});
 }
-function updateCounter(){
-  const start = new Date("2023-12-11T00:00:00");
+
+/* days together - counted from 11 / 12 / 2023, live all year round, no date gating */
+function daysTogether(){
+  const start = Date.UTC(2023, 11, 11);
   const now = new Date();
-  const days = Math.floor((now - start) / 86400000);
-  document.getElementById("counter").textContent = days + " يوم حب ❤️";
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(0, Math.round((today - start) / 86400000));
 }
-updateCounter();
-
-const hearts = document.getElementById("hearts");
-const symbols = ["♥","♡","❤","💕"];
-for(let i=0;i<24;i++){
-  const heart = document.createElement("span");
-  heart.className = "heart";
-  heart.textContent = symbols[Math.floor(Math.random()*symbols.length)];
-  heart.style.left = Math.random()*100 + "%";
-  heart.style.fontSize = (14 + Math.random()*22) + "px";
-  heart.style.animationDuration = (9 + Math.random()*13) + "s";
-  heart.style.animationDelay = (-Math.random()*18) + "s";
-  hearts.appendChild(heart);
+function paintDays(){
+  const d = daysTogether();
+  document.querySelectorAll(".days-num").forEach(function(el){ el.textContent = d; });
+  const card = document.getElementById("counter");
+  if(card) card.textContent = d + " يوم حب ❤️";
 }
+paintDays();
+setInterval(paintDays, 30000);
+document.addEventListener("visibilitychange", paintDays);
+window.addEventListener("focus", paintDays);
 
+/* starfield */
+(function(){
+  const layer = document.getElementById("stars");
+  if(!layer) return;
+  let seed = 20261211;
+  const rnd = function(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  const count = Math.min(190, Math.max(90, Math.round(window.innerWidth * window.innerHeight / 7500)));
+  for(let i = 0; i < count; i++){
+    const s = document.createElement("i");
+    const size = 0.9 + rnd() * 2.1;
+    s.style.width = size.toFixed(2) + "px";
+    s.style.height = size.toFixed(2) + "px";
+    s.style.left = (rnd() * 100).toFixed(2) + "%";
+    s.style.top = (rnd() * 100).toFixed(2) + "%";
+    s.style.setProperty("--d", (2.6 + rnd() * 4.2).toFixed(2) + "s");
+    s.style.setProperty("--ad", (-rnd() * 7).toFixed(2) + "s");
+    s.style.opacity = (0.25 + rnd() * 0.6).toFixed(2);
+    layer.appendChild(s);
+  }
+  const spots = [[13,20],[86,24],[27,66],[70,80],[47,11],[91,58],[8,44],[62,34],[38,88],[74,46]];
+  spots.forEach(function(p, i){
+    const sp = document.createElement("span");
+    sp.className = "spark";
+    sp.textContent = i % 3 === 1 ? "✧" : "✦";
+    sp.style.left = p[0] + "%";
+    sp.style.top = p[1] + "%";
+    sp.style.fontSize = (8 + (i % 3) * 4) + "px";
+    sp.style.setProperty("--ad", (-i * 0.9).toFixed(1) + "s");
+    layer.appendChild(sp);
+  });
+})();
+
+/* slow twinkling stars drifting up the sky (the old floating hearts) */
+(function(){
+  const layer = document.getElementById("drift");
+  if(!layer) return;
+  const glyphs = ["✦","✶","✧","·","✦","✶"];
+  for(let i = 0; i < 18; i++){
+    const st = document.createElement("span");
+    st.className = "dstar";
+    st.textContent = glyphs[i % glyphs.length];
+    st.style.left = (Math.random() * 100).toFixed(2) + "%";
+    const g = glyphs[i % glyphs.length];
+    st.style.fontSize = (g === "·" ? 9 + Math.random() * 6 : 6 + Math.random() * 9).toFixed(1) + "px";
+    st.style.animationDuration = (14 + Math.random() * 16).toFixed(1) + "s";
+    st.style.animationDelay = (-Math.random() * 24).toFixed(1) + "s";
+    st.style.opacity = (0.3 + Math.random() * 0.45).toFixed(2);
+    layer.appendChild(st);
+  }
+})();
+
+/* one song, two buttons: hero + end of the message */
+(function(){
+  const song = document.getElementById("song");
+  const btns = [document.getElementById("songHero"), document.getElementById("songEnd")];
+  if(!song) return;
+  const PLAY = "شغّلي الأغنية", PAUSE = "وقفي الأغنية";
+  function paint(){
+    const playing = !song.paused && !song.ended;
+    btns.forEach(function(b){
+      if(!b) return;
+      b.classList.toggle("playing", playing);
+      b.setAttribute("aria-pressed", playing ? "true" : "false");
+      const ico = b.querySelector(".ico"), lbl = b.querySelector(".lbl");
+      if(ico) ico.textContent = playing ? "⏸" : "🎵";
+      if(lbl) lbl.textContent = playing ? PAUSE : PLAY;
+    });
+  }
+  function toggle(){
+    if(song.paused || song.ended){
+      const p = song.play();
+      if(p && p.catch) p.catch(function(){ paint(); });
+    } else {
+      song.pause();
+    }
+  }
+  btns.forEach(function(b){ if(b) b.addEventListener("click", toggle); });
+  ["play","pause","ended","loadedmetadata"].forEach(function(ev){ song.addEventListener(ev, paint); });
+  paint();
+})();
 </script>
 </body>
-</html>
+  </html>
