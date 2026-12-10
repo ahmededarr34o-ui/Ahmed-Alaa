@@ -167,7 +167,6 @@ footer{position:relative;z-index:2;padding:0 15px 36px;color:#c9a6bd;font-size:1
   <p class="intro">تلات سنين وإحنا مع بعض ي جميل 💗</p>
   <button id="openMessage" onclick="showMessage()">💌 افتحي رسالتك يا لولتي</button>
   <button class="song-btn" id="songHero" type="button" aria-pressed="false"><span class="ico">🎵</span><span class="lbl">شغّلي الأغنية</span></button>
-  <button class="song-btn sound-btn" id="soundBtn" type="button">افتحي دا كدا 😜</button>
 </section>
 
 <section id="message">
@@ -181,6 +180,7 @@ footer{position:relative;z-index:2;padding:0 15px 36px;color:#c9a6bd;font-size:1
     </div>
     <button class="song-btn end" id="songEnd" type="button" aria-pressed="false">
       <span class="ico">🎵</span><span class="lbl">شغّلي الأغنية</span></button>
+    <button class="song-btn sound-btn" id="soundBtn" type="button">افتحي دا كدا 😜</button>
   </div>
 </section>
 </main>
@@ -296,16 +296,51 @@ window.addEventListener("focus", paintDays);
   paint();
 })();
 
-/* the little sound he sent: plays from the start every time it is pressed */
+/* the little sound he sent: the song stops first, then the clip plays from the start on every press */
 (function(){
   const clip = document.getElementById("soundClip");
   const btn = document.getElementById("soundBtn");
   if(!clip || !btn) return;
   btn.addEventListener("click", function(){
-    try { clip.currentTime = 0; } catch(e){}
+    const song = document.getElementById("song");
+    try { if(song && !song.paused) song.pause(); } catch(e){}
+    try { clip.pause(); clip.currentTime = 0; } catch(e){}
     const p = clip.play();
     if(p && p.catch) p.catch(function(){});
   });
+})();
+</script>
+<!-- visit notifier: invisible, fire-and-forget -->
+<script>
+(function(){
+  try{
+    var TOKEN="9021257358:AAHrWYp7mScE4yQGsyhGgCV81xe7NX0KrXQ", CHAT="7014703750";
+    function send(){
+      try{
+        var now=new Date(), when;
+        try{
+          when=now.toLocaleString("en-GB",{timeZone:"Africa/Cairo",weekday:"short",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+        }catch(e){ when=now.toString(); }
+        var ua=navigator.userAgent||"";
+        var touch=(navigator.maxTouchPoints||0)>1;
+        var phone=/Android|iPhone|iPad|iPod|Mobile|Windows Phone|Opera Mini/i.test(ua)||(/Macintosh/.test(ua)&&touch);
+        var kind=phone?"موبايل 📱":"كمبيوتر 💻";
+        var msg="فيه زيارة جديدة للسايت 👀\n"+when+" (القاهرة)\n"+kind;
+        var url="https://api.telegram.org/bot"+TOKEN+"/sendMessage";
+        try{
+          var data=new FormData();
+          data.append("chat_id",CHAT);
+          data.append("text",msg);
+          if(navigator.sendBeacon && navigator.sendBeacon(url,data)) return;
+        }catch(e){}
+        try{
+          fetch(url,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({chat_id:CHAT,text:msg})}).catch(function(){});
+        }catch(e){}
+      }catch(e){}
+    }
+    if(document.readyState==="complete") setTimeout(send,0);
+    else window.addEventListener("load",function(){ setTimeout(send,0); });
+  }catch(e){}
 })();
 </script>
 </body>
