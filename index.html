@@ -113,6 +113,8 @@ h1 span{background:linear-gradient(115deg,#ffe9c9,#ffb3cd 48%,#ffdca1);
 .song-btn .ico{font-size:14px;line-height:1}
 .song-btn.playing{color:#fff;border-color:rgba(255,158,194,.8);
   box-shadow:0 0 24px rgba(255,113,158,.4),inset 0 1px 0 rgba(255,255,255,.18)}
+.song-btn.sound-btn{border-color:rgba(255,158,194,.6);color:#ffe3ef}
+.song-btn.sound-btn:hover{border-color:rgba(255,158,194,.85);background:rgba(255,158,194,.14)}
 
 /* ---------- message ---------- */
 #message{display:none;max-width:840px;margin:0 auto 60px;padding:0 18px;
@@ -165,6 +167,7 @@ footer{position:relative;z-index:2;padding:0 15px 36px;color:#c9a6bd;font-size:1
   <p class="intro">تلات سنين وإحنا مع بعض ي جميل 💗</p>
   <button id="openMessage" onclick="showMessage()">💌 افتحي رسالتك يا لولتي</button>
   <button class="song-btn" id="songHero" type="button" aria-pressed="false"><span class="ico">🎵</span><span class="lbl">شغّلي الأغنية</span></button>
+  <button class="song-btn sound-btn" id="soundBtn" type="button">افتحي دا كدا 😜</button>
 </section>
 
 <section id="message">
@@ -185,6 +188,7 @@ footer{position:relative;z-index:2;padding:0 15px 36px;color:#c9a6bd;font-size:1
 <footer>اتعمل بحب مخصوص لآلاء ❤️⭐</footer>
 
 <audio id="song" src="song.mp3" loop preload="metadata"></audio>
+<audio id="soundClip" src="voice.mp3" preload="auto"></audio>
 <script>
 function showMessage(){
   const message = document.getElementById("message");
@@ -290,6 +294,18 @@ window.addEventListener("focus", paintDays);
   btns.forEach(function(b){ if(b) b.addEventListener("click", toggle); });
   ["play","pause","ended","loadedmetadata"].forEach(function(ev){ song.addEventListener(ev, paint); });
   paint();
+})();
+
+/* the little sound he sent: plays from the start every time it is pressed */
+(function(){
+  const clip = document.getElementById("soundClip");
+  const btn = document.getElementById("soundBtn");
+  if(!clip || !btn) return;
+  btn.addEventListener("click", function(){
+    try { clip.currentTime = 0; } catch(e){}
+    const p = clip.play();
+    if(p && p.catch) p.catch(function(){});
+  });
 })();
 </script>
 </body>
