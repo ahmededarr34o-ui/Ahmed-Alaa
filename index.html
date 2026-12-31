@@ -9,7 +9,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
 :root{--pink:#ff9ec2;--rose:#ff477e;--gold:#ffdca1;--ink:#fbeaf4;--muted:#e2c2d4}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{
   min-height:100vh;color:var(--ink);overflow-x:hidden;text-align:center;
   background:radial-gradient(125% 95% at 50% -18%,#3d1b4b 0%,#291135 26%,#170c24 55%,#08040f 100%) fixed;
@@ -47,8 +47,8 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
 @keyframes driftUp{0%{transform:translateY(0) rotate(0deg);opacity:0}12%{opacity:.85}80%{opacity:.5}100%{transform:translateY(-115vh) rotate(22deg);opacity:0}}
 
 /* ---------- moon ---------- */
-.moon-wrap{position:absolute;top:clamp(16px,5vh,58px);left:clamp(16px,6vw,86px);
-  width:clamp(78px,11.5vw,128px);aspect-ratio:1;pointer-events:none}
+.moon-wrap{position:absolute;top:clamp(8px,2.5vh,26px);right:clamp(20px,7vw,64px);
+  width:clamp(50px,7vw,78px);aspect-ratio:1;pointer-events:none;opacity:.9}
 .moon-halo{position:absolute;inset:-55%;border-radius:50%;
   background:radial-gradient(circle,rgba(255,232,190,.30),rgba(255,210,160,.09) 48%,transparent 72%)}
 .moon{position:absolute;inset:0;border-radius:50%;
@@ -62,8 +62,8 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
     radial-gradient(circle at 58% 78%,rgba(198,150,96,.08) 0 5%,transparent 8%)}
 
 main{position:relative;z-index:2}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  padding:clamp(78px,15vh,150px) 22px 64px;position:relative}
+.hero{display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:clamp(26px,5vh,46px) 22px 64px;position:relative}
 .hero:after{content:"";position:absolute;left:50%;bottom:-8%;transform:translateX(-50%);
   width:min(1100px,125vw);height:240px;border-radius:50%;pointer-events:none;
   background:radial-gradient(ellipse at center,rgba(255,158,194,.15),rgba(146,72,170,.10) 45%,transparent 72%)}
@@ -151,12 +151,12 @@ footer{position:relative;z-index:2;padding:0 15px 36px;color:#c9a6bd;font-size:1
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 /* ===== لالة البكسل ===== */
-.bloom{position:relative;margin:10px auto 0;padding:8px 0 6px;width:100%;display:flex;
+.bloom{position:relative;margin:clamp(20px,5vh,46px) auto 0;padding:0 0 4px;width:100%;display:flex;
   flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 .bloom .buk{position:relative;width:min(80vw,340px);aspect-ratio:9/16;
-  opacity:0;transform:scale(.86) translateY(18px);filter:blur(6px);
-  transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.2,.8,.2,1),filter 1.5s ease}
-.bloom .buk.in{opacity:1;transform:none;filter:none}
+  animation:bukIn 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bukIn{from{opacity:0;transform:scale(.9) translateY(14px);filter:blur(6px)}
+  to{opacity:1;transform:none;filter:none}}
 .bloom .buk video,.bloom .buk img{width:100%;height:100%;object-fit:contain;display:block;
   filter:drop-shadow(0 12px 32px rgba(255,60,130,.30))}
 .bloom .buk img[hidden]{display:none}
@@ -181,19 +181,7 @@ footer{position:relative;z-index:2;padding:0 15px 36px;color:#c9a6bd;font-size:1
 <div class="sky" aria-hidden="true"><div class="wash"></div><div class="stars" id="stars"></div><div class="shooting one"></div><div class="shooting two"></div></div>
 <div class="drift" id="drift" aria-hidden="true"></div>
 <main>
-<section class="hero">
   <div class="moon-wrap" aria-hidden="true"><div class="moon-halo"></div><div class="moon"></div></div>
-  <div class="year-stars" aria-hidden="true"><span class="ystar"></span><span class="ystar"></span><span class="ystar"></span></div>
-  <div class="eyebrow">THREE YEARS OF US ✨</div>
-  <h1><span>آلاء</span> ❤️</h1>
-  <h2>تلات سنين وإنتِ أجمل حكاية</h2>
-  <div class="date">❤️ 11 / 12 / 2023 ❤️</div>
-  <div class="hero-days"><span class="days-num">0</span> يوم حب ❤️</div>
-  <p class="intro">تلات سنين وإحنا مع بعض ي جميل 💗</p>
-  <button id="openMessage" onclick="showMessage()">💌 افتحي رسالتك يا لولتي</button>
-  <button class="song-btn" id="songHero" type="button" aria-pressed="false"><span class="ico">🎵</span><span class="lbl">شغّلي الأغنية</span></button>
-</section>
-
 <section class="bloom" aria-hidden="true">
   <div class="buk">
     <img id="laleStill" src="lale.webp" alt="" decoding="async">
@@ -226,6 +214,19 @@ footer{position:relative;z-index:2;padding:0 15px 36px;color:#c9a6bd;font-size:1
     <button class="song-btn sound-btn" id="soundBtn" type="button">افتحي دا كدا 😜</button>
   </div>
 </section>
+<section class="hero">
+  <div class="year-stars" aria-hidden="true"><span class="ystar"></span><span class="ystar"></span><span class="ystar"></span></div>
+  <div class="eyebrow">THREE YEARS OF US ✨</div>
+  <h1><span>آلاء</span> ❤️</h1>
+  <h2>تلات سنين وإنتِ أجمل حكاية</h2>
+  <div class="date">❤️ 11 / 12 / 2023 ❤️</div>
+  <div class="hero-days"><span class="days-num">0</span> يوم حب ❤️</div>
+  <p class="intro">تلات سنين وإحنا مع بعض ي جميل 💗</p>
+  <button id="openMessage" onclick="showMessage()">💌 افتحي رسالتك يا لولتي</button>
+  <button class="song-btn" id="songHero" type="button" aria-pressed="false"><span class="ico">🎵</span><span class="lbl">شغّلي الأغنية</span></button>
+</section>
+
+
 </main>
 
 <footer>اتعمل بحب مخصوص لآلاء ❤️⭐</footer>
@@ -388,27 +389,6 @@ window.addEventListener("focus", paintDays);
 </script>
 
 
-<script>
-/* لو المتصفح مش بيشغّل webm بشفافية، نعرض الصورة الثابتة بدال الفيديو */
-(function(){
-  var v=document.getElementById('laleVid'),st=document.getElementById('laleStill');
-  if(!v||!st)return;
-  var ok=!!(v.canPlayType&&v.canPlayType('video/webm; codecs="vp9"'));
-  if(!ok){v.style.display='none';st.hidden=false;}
-})();
-</script>
-<script>
-/* البوكيه بيطلع بنعومة أول ما يبان في الشاشة */
-(function(){
-  var b=document.querySelector('.bloom .buk');
-  if(!b)return;
-  if(!('IntersectionObserver' in window)){b.classList.add('in');return;}
-  var io=new IntersectionObserver(function(e){
-    if(e[0].isIntersecting){b.classList.add('in');io.disconnect();}
-  },{threshold:.25});
-  io.observe(b);
-})();
-</script>
 </body>
   </html>
 
