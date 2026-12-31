@@ -150,6 +150,31 @@ footer{position:relative;z-index:2;padding:0 15px 36px;color:#c9a6bd;font-size:1
   .hero{padding:clamp(70px,12vh,120px) 20px 56px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+/* ===== لالة البكسل ===== */
+.bloom{position:relative;margin:10px auto 0;padding:8px 0 6px;width:100%;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.bloom .buk{position:relative;width:min(80vw,340px);aspect-ratio:9/16;
+  opacity:0;transform:scale(.86) translateY(18px);filter:blur(6px);
+  transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.2,.8,.2,1),filter 1.5s ease}
+.bloom .buk.in{opacity:1;transform:none;filter:none}
+.bloom .buk video,.bloom .buk img{width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 12px 32px rgba(255,60,130,.30))}
+.bloom .buk img[hidden]{display:none}
+.bloom .petal{position:absolute;top:-14px;width:12px;height:12px;border-radius:2px;
+  background:linear-gradient(135deg,#ffb3cf,#ff477e);box-shadow:0 0 8px rgba(255,120,170,.55);
+  opacity:0;animation:fall var(--t,13s) linear var(--dl,0s) infinite}
+@keyframes fall{0%{opacity:0;transform:translate3d(0,-16px,0) rotate(0)}
+  10%{opacity:.95}100%{opacity:0;transform:translate3d(var(--dx,40px),340px,0) rotate(320deg)}}
+@media (prefers-reduced-motion:reduce){.bloom .buk,.bloom .petal{animation:none}}
+/* ===== مؤشر إن في كلام تحت ===== */
+.cue-wrap{display:flex;justify-content:center;padding:0 0 30px;position:relative;z-index:2}
+.cue{display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;
+  cursor:pointer;color:#ffd6e6;font-family:inherit;font-size:13.5px;opacity:.95;
+  animation:cueFloat 2.6s ease-in-out infinite}
+.cue .cue-arrow{font-size:34px;line-height:.85;color:#ff9ec2;
+  text-shadow:0 0 12px rgba(255,120,170,.85),0 0 26px rgba(255,120,170,.45)}
+@keyframes cueFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media (prefers-reduced-motion:reduce){.cue{animation:none}}
 </style>
 </head>
 <body>
@@ -169,11 +194,29 @@ footer{position:relative;z-index:2;padding:0 15px 36px;color:#c9a6bd;font-size:1
   <button class="song-btn" id="songHero" type="button" aria-pressed="false"><span class="ico">🎵</span><span class="lbl">شغّلي الأغنية</span></button>
 </section>
 
+<section class="bloom" aria-hidden="true">
+  <div class="buk">
+    <img id="laleStill" src="lale.webp" alt="" decoding="async">
+  </div>
+  <i class="petal" style="left:16%;--dl:0s;--t:12s;--dx:34px"></i>
+  <i class="petal" style="left:30%;--dl:3.2s;--t:15s;--dx:-28px"></i>
+  <i class="petal" style="left:45%;--dl:6.4s;--t:13s;--dx:22px"></i>
+  <i class="petal" style="left:60%;--dl:1.6s;--t:16s;--dx:-34px"></i>
+  <i class="petal" style="left:74%;--dl:4.8s;--t:12.5s;--dx:26px"></i>
+  <i class="petal" style="left:86%;--dl:8s;--t:14.5s;--dx:-20px"></i>
+</section>
+<div class="cue-wrap">
+  <button class="cue" type="button" onclick="showMessage()">
+    <span class="cue-txt">لسه في كلام تحت ❤️</span>
+    <span class="cue-arrow" aria-hidden="true">&#8964;</span>
+  </button>
+</div>
+
 <section id="message">
   <div class="message-card">
     <h2 class="title">تلات سنين يا لولتي ❤️</h2>
     <div class="orn" aria-hidden="true">✦ ✧ ✦</div>
-    <div class="message-text">انا مش مصدق أن عدا تلات سنين من أول مره اتكلمنا فيها مش مصدق أن عدا اربع شهور و انا من غيرك كمان مش عارف مش مصدق حاجه والله بس دول كانو احلى تلات سنين ف حياتي كلها والله انتي يا بت غيرتيني بطريقه مش طبيعيه وربنا انتي يا بت عملتيلي حاجات ابويا و امي ميعملوهاش والله مش عارف من غيرك يا لولة حياتي كنت هعمل ايه و مش عارف انا دلوقتي من غيرك اعمل ايه فعلا الحياه صعبة اوي من غيرك يا احلى حاجه ف الدنيا كلها وبعدين بقا يا بنت الكلب عيد ميلادي يعدي و محدش تف ف وشي ولا انتي تفيتي حتى اه يا بنت النتن ي ناكره ل جمايلي نتنه جدا بس عسوله اكتر يخلاثي على العسليه ايه يا بت الحلويات دي ي بت ايه ي قموره الحلويات دي ي قمورتي مش عارف اقول كل سنه وانتي معايا يخساره ينفع كدا م انتي مش معايا ينفع يعني ينفع لولتي حبيبتي متبقاش معايا يا احلى حاجه حصلت لي ف حياتي ينفع سايباني لوحدي كدا ولا في اي حد ارازي فيه مش لاقي انا حد ارازي فيه هرازي ف مين برازي ف نفسي هعمل ايه طيب بس سيبك انتي انتي احلويتي اوي كدا ليه يا بت وربنا احنا م سبنا بعض عشان تندميني وربنا انتي احلى واحده في الدنيا ف عيني على طول ي بت احلويتي كدا بزياده ايه بقا انطقي عاملالي فيها زي المطلقات اللي بيحلوو عشان يغيظو الرجاله اه قولي كدا بقا لا احلويتي يخربيتك ايه الحلويات دي مش هتبطلي حلاوه بقا كفايه عليا وربنا عارف من زمان أن مفيش احلى منك يلهوي يخربيت حلاوتك عايزه بوسه يخربيتك المهم يعني بعيدا عن حلاوتك كل سنه و انتي احلى لولتي ف الدنيا يا احلى لول ف العالم انت والله وحشتيني اوي لا وحشتيني بزياده امتى السنين دي تخلص بقا و ارجع اعمل اكتر حاجه كنت بحبها ف حياتي ارازي فيكي و اضايقك و اطلع ميتينك و بعدها اصالحك و ادلعك اخرابي على الروقان كل سنه و انتي حبيبتي يا روحي</div>
+    <div class="message-text">طبعا انتي مستنياني اقولك سنة راحت بحبك فيها و سنة هتيجي بحبك فيها اكتر طب م انا هقولك كدا يا بنتي عرفتي ازاي اه منك يا عفريتة العفاريت انتي ي جبانة الجبانت شوف البت ناصحة وذكية و شاطرة و حلوة و قمر ازاي يلهوي يجدعان طب م سنة راحت بحبك فيها و سنة جات بعشقك وبموت فيكي و  بتوحشيني في اكتر دي جديده وحشتيني يا بت والله الدنيا من غيرك فاضية هلاقي فين حد يحبني و يسأل عليا و يقف جنبي زي لولتي هلاقي فين قوليلي اكيد مش هتلاقي م اصل مفيش حد بالحلاوة دي يجدعان يخربيتك ي بت ي قمر انتي ايه الحلاوة دي يا عسولتي كل سنة وانتي طيبة ي بت هابي نيو يير ميري كريسماس يقلبي بس ايه رأيك في الأجواء الرومانسية اللي انا عاملهالك شغل عالي متنكريش شوفي بفرحك اكتر من الهدايا ازاي عشان تعرفي بس غلاوتك عندي ي اغلى حاجة عندي والله معنديش اغلى ولا احلى منك يا بت ي لولتي انتي كل سنة وانتي طيبة ي بت كل سنة وانتي معايا هتقوليلي معاك فين يبني هقولك عند امك م اصل معلش انا اتعودت بقا هعمل ايه انا يعني اتعودت اقول ل مين كل سنة وانتي معايا دلوقتي معنديش غيرك يا احلى الحلوين بس انتي فعلا معايا يا قلبي عشان أنا دايما بحبك و دائما بفكر فيكي يقلبي قبل م افكر فيا انا اصلا عشان انتي احلى حاجه حصلتلي والله كل سنة و انتي طيبة ي حبيبي</div>
     <div class="counter-wrap">
       <div>من يوم 11 / 12 / 2023 ❤️</div>
       <h2 id="counter"></h2>
@@ -343,5 +386,29 @@ window.addEventListener("focus", paintDays);
   }catch(e){}
 })();
 </script>
+
+
+<script>
+/* لو المتصفح مش بيشغّل webm بشفافية، نعرض الصورة الثابتة بدال الفيديو */
+(function(){
+  var v=document.getElementById('laleVid'),st=document.getElementById('laleStill');
+  if(!v||!st)return;
+  var ok=!!(v.canPlayType&&v.canPlayType('video/webm; codecs="vp9"'));
+  if(!ok){v.style.display='none';st.hidden=false;}
+})();
+</script>
+<script>
+/* البوكيه بيطلع بنعومة أول ما يبان في الشاشة */
+(function(){
+  var b=document.querySelector('.bloom .buk');
+  if(!b)return;
+  if(!('IntersectionObserver' in window)){b.classList.add('in');return;}
+  var io=new IntersectionObserver(function(e){
+    if(e[0].isIntersecting){b.classList.add('in');io.disconnect();}
+  },{threshold:.25});
+  io.observe(b);
+})();
+</script>
 </body>
   </html>
+
